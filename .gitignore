@@ -1,0 +1,13 @@
+*.sqlite*
+*token*
+*secret*
+*integrity_key*
+*.joblib
+*.csv
+*.jsonl
+*.ipynb
+*.env
+*.pem
+*.key
+*backup*
+*manifest*
