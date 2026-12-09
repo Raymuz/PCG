@@ -1,0 +1,14 @@
+.git
+.env
+*.sqlite*
+*.joblib
+*.ipynb
+*.csv
+*token*
+*secret*
+*backup*
+*integrity_key*
+__pycache__
+.pytest_cache
+models/
+datasets/
