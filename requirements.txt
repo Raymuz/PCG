@@ -1,0 +1,8 @@
+gradio>=5,<7
+pandas==2.2.3
+numpy>=2.2,<2.5
+scikit-learn>=1.9,<1.10
+joblib>=1.4
+psutil>=5.9
+argon2-cffi>=23
+pyotp>=2.9
