@@ -28,8 +28,8 @@ def create_app(testing=False):
     def headers(response):
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Referrer-Policy']='no-referrer'
-        response.headers.pop('X-Frame-Options', None)
-        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors https://huggingface.co https://*.huggingface.co"
+        response.headers['X-Frame-Options']='DENY'
+        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
         response.headers['Cache-Control']='no-store'
         return response
     return app
