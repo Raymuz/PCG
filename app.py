@@ -32,6 +32,32 @@ def create_app(testing=False):
         response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors https://huggingface.co https://*.huggingface.co"
         response.headers['Cache-Control']='no-store'
         return response
+    # PCG_SINGLE_OPERATOR_V1: optional isolated operator session, never an existing account.
+    @app.before_request
+    def _pcg_single_operator_session():
+        if os.getenv('PCG_OPERATOR_MODE', '0') != '1':
+            return None
+        from flask import session, request
+        if request.path.startswith('/assets/') or request.path in ('/', '/healthz'):
+            return None
+        # Only an explicitly configured, isolated operator account is used.
+        from backend.db import transaction
+        from werkzeug.security import generate_password_hash
+        import secrets, time
+        with transaction() as c:
+            row=c.execute('SELECT id FROM users WHERE email=?', ('operator@pcg.local.invalid',)).fetchone()
+            if row is None:
+                cur=c.execute('INSERT INTO users(email,display_name,password_hash,created) VALUES(?,?,?,?)',
+                              ('operator@pcg.local.invalid','PCG Operator',
+                               generate_password_hash(secrets.token_urlsafe(40)),time.time()))
+                uid=cur.lastrowid
+            else:
+                uid=row['id']
+        if session.get('uid') != uid:
+            session.clear()
+            session['uid']=uid
+            session['csrf']=secrets.token_urlsafe(24)
+        return None
     return app
 
 app=create_app()

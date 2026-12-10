@@ -14,8 +14,4 @@
 }
 
 
-
-/* PCG_SAFE_DEMO_V1 */
 [hidden]{display:none!important}
-.pcg-demo-banner{padding:14px 18px;margin:14px 0;border:1px solid #a4e9ff;border-radius:12px;background:rgba(8,56,109,.82);color:#fff;font-weight:700}
-form :disabled{opacity:.58;cursor:not-allowed}

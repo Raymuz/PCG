@@ -49,7 +49,7 @@ def logout():
 
 @api.get('/me')
 @signed_in
-def me():return jsonify(user=g.user)
+def me():return jsonify(user=g.user,csrf=session.get('csrf') if __import__('os').getenv('PCG_OPERATOR_MODE','0')=='1' else None)
 
 @api.get('/overview')
 @signed_in
